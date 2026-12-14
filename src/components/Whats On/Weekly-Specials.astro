@@ -1,0 +1,154 @@
+---
+import EventArtwork from '../EventArtwork.astro';
+---
+
+<section class="weekly-specials" aria-labelledby="weekly-specials-title">
+  <div class="weekly-container">
+    <header class="weekly-header">
+      <h2 id="weekly-specials-title">Lorem Ipsum Dolor</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean at turpis sed mauris tempor feugiat. Suspendisse et neque orci.</p>
+    </header>
+
+    <div class="specials-grid">
+      <article class="special-card">
+        <EventArtwork format="square" accent="teal" title="Lorem Ipsum" subtitle="Etiam quis sem" image="/Home/Maryland-Home-Our-Menus.jpg" />
+        <h4>Lorem Ipsum Dolor</h4>
+        <p class="card-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras eget ante consequat, scelerisque tellus non, convallis quam. Nam in rhoncus massa.</p>
+      </article>
+
+      <article class="special-card">
+        <EventArtwork format="square" accent="brown" title="Dolor Sit" subtitle="Vivamus orci" image="/Kids%20Corner/Maryland-Kids-Corner-Menu-Main-Image.jpg" />
+        <h4>Nunc Massa</h4>
+        <p class="card-description">Donec varius nunc quis justo tincidunt viverra. Cras placerat lorem ac mi tristique, vel convallis libero egestas.</p>
+      </article>
+
+      <article class="special-card">
+        <EventArtwork format="square" accent="teal" title="Fusce Nibh" subtitle="Vitae pretium" image="/Menu/Maryland-Menu-Hero-Background-Image.jpg" />
+        <h4>Elit Amet</h4>
+        <p class="card-description">Nullam eget sollicitudin justo. Vivamus iaculis purus ex, vel tempor nibh tristique sed. Cras gravida urna in dui egestas, sit amet ullamcorper ante suscipit.</p>
+      </article>
+
+      <article class="special-card">
+        <EventArtwork format="square" accent="brown" title="Pharetra" subtitle="Mollis dictum" image="/Whats%20On/Maryland-Whats-On-Hero-Background-Image.jpg" />
+        <h4>Sed Viverra</h4>
+        <p class="card-description">Nunc posuere, urna sit amet aliquet rhoncus, mauris urna efficitur arcu, id bibendum lacus justo tincidunt urna. Proin et nisl a sem feugiat mollis sed in mi.</p>
+      </article>
+
+      <article class="special-card">
+        <EventArtwork format="square" accent="teal" title="Porttitor" subtitle="Erat volutpat" image="/Home/Maryland--Home-Book-A-Table-Image.jpg" />
+        <h4>Eget Erat</h4>
+        <p class="card-description">Maecenas semper elit et felis ullamcorper porta. Vestibulum sit amet dignissim urna, et elementum dui. Sed non accumsan ex, ut accumsan ante.</p>
+      </article>
+
+      <article class="special-card">
+        <EventArtwork format="square" accent="brown" title="Aliquam" subtitle="Morbi gravida" image="/Kids%20Corner/Maryland-Kids-Corner-Our-Indoor-Playground.jpg" />
+        <h4>Accumsan</h4>
+        <p class="card-description">Donec mattis massa fringilla urna fringilla, et tincidunt dui egestas. Curabitur a lectus in augue pretium ornare. Nunc lacinia nulla at nisl pharetra tincidunt.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .weekly-specials {
+    width: 100%;
+    padding: clamp(64px, 8.333vw, 120px) 0 clamp(40px, 5.556vw, 80px);
+    background: #f6f1eb;
+  }
+
+  .weekly-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .weekly-header {
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .weekly-header h2 {
+    margin: 0 0 4px;
+    color: #00323d;
+    font: 400 clamp(42px, 4.167vw, 60px)/1.1 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .weekly-header p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: #555;
+    font: 400 16px 'Poppins', sans-serif;
+  }
+
+  .specials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 38px;
+    row-gap: 28px;
+  }
+
+  .special-card {
+    min-width: 0;
+    text-align: center;
+  }
+
+
+  .special-card h4 {
+    margin: 2px 8px 8px;
+    color: #00323d;
+    font: 400 clamp(20px, 2.222vw, 32px)/1.15 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .card-description {
+    min-height: 54px;
+
+    padding-top: 24px;
+    border-top: 1.5px solid rgba(0, 0, 0, 0.50);
+    color: #555;
+    font: 400 16px 'Poppins', sans-serif;
+  }
+
+  @media (max-width: 960px) {
+    .specials-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 32px;
+    }
+
+    .weekly-header h2 {
+      font-size: clamp(42px, 4.167vw, 60px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .weekly-specials {
+      padding: clamp(64px, 8.333vw, 120px) 0 clamp(40px, 5.556vw, 80px);
+    }
+
+    .weekly-container {
+      width: calc(100% - 48px);
+    }
+
+    .weekly-header {
+      margin-bottom: 28px;
+    }
+
+    .weekly-header h2 {
+      font-size: clamp(42px, 4.167vw, 60px);
+    }
+
+    .specials-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+
+    .card-description {
+      max-width: 380px;
+      min-height: unset;
+      margin: 0 auto;
+    }
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import EventArtwork from '../EventArtwork.astro';
+---
+
+<section class="special-events" aria-labelledby="special-events-title">
+  <div class="special-events-container">
+    <header class="special-events-header">
+      <h2 id="special-events-title">Lorem Ipsum</h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eleifend feugiat purus at aliquet. Maecenas eget arcu id elit suscipit sodales. Nam dignissim tortor vel augue accumsan, sed faucibus nisi lobortis.
+      </p>
+      <a class="member-button" href="#">Become a Member</a>
+    </header>
+
+    <div class="special-events-grid">
+      <article class="event-card">
+        <EventArtwork format="wide" accent="brown" title="Lorem ipsum" subtitle="Nunc mollis ligula" image="/Whats%20On/Maryland-Whats-On-Hero-Background-Image.jpg" />
+        <h3>Amet Elit</h3>
+        <p>
+          Donec sed neque dolor. Duis nec lorem quis ipsum facilisis porttitor vitae eu dolor. Vivamus ac arcu eros. Mauris sit amet tellus luctus, mattis ligula nec, viverra metus. Fusce egestas at velit nec dignissim. Nullam a placerat lorem.
+        </p>
+      </article>
+
+      <article class="event-card">
+        <EventArtwork format="wide" accent="teal" title="Dolor sit" subtitle="Consectetur elit" image="/Home/Maryland-Home-Our-Menus.jpg" />
+        <h3>Vestibulum Dapibus</h3>
+        <p>
+          Nunc commodo aliquam hendrerit. Nulla egestas hendrerit commodo. Quisque nec mi in ipsum gravida posuere. Mauris gravida neque eget sem efficitur lacinia. Cras aliquet ullamcorper sem at placerat.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .special-events {
+    width: 100%;
+    padding: 0 0 clamp(64px, 8.333vw, 120px);
+    background: #f6f1eb;
+  }
+
+  .special-events-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .special-events-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .special-events-header h2 {
+    margin: 0 0 24px;
+    color: #00323d;
+    font: 400 clamp(42px, 4.167vw, 60px)/1.1 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .special-events-header p {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    color: #555;
+    font: 400 16px/1.7 'Poppins', sans-serif;
+  }
+
+  .member-button {
+    display: inline-flex;
+    min-height: 44px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: 1.5px solid #82321c;
+    color: #82321c;
+    font: 600 14px/24px 'Poppins', sans-serif;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .member-button:hover {
+    background: #82321c;
+    color: #fff;
+  }
+
+  .special-events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .event-card {
+    min-width: 0;
+  }
+
+  .event-card h3 {
+    margin: 18px 0 0;
+    color: #00323d;
+    font: 400 clamp(28px, 2.778vw, 40px)/1.15 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .event-card p {
+    margin: 0;
+    padding-top: 8px;
+
+    color: #555;
+    font: 400 16px/1.65 'Poppins', sans-serif;
+  }
+
+  @media (max-width: 960px) {
+    .special-events {
+      padding: clamp(64px, 8.333vw, 120px) 0;
+    }
+
+    .special-events-header h2 {
+      font-size: clamp(42px, 4.167vw, 60px);
+    }
+
+    .special-events-grid {
+      gap: 16px;
+    }
+
+    .event-card h3 {
+      font-size: clamp(28px, 2.778vw, 40px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .special-events {
+      padding: clamp(64px, 8.333vw, 120px) 0;
+    }
+
+    .special-events-container {
+      width: calc(100% - 48px);
+    }
+
+    .special-events-header {
+      margin-bottom: 28px;
+    }
+
+    .special-events-header h2 {
+      font-size: clamp(42px, 4.167vw, 60px);
+    }
+
+    .special-events-header p {
+      font-size: 13px;
+      line-height: 22px;
+    }
+
+    .member-button {
+      width: 100%;
+    }
+
+    .special-events-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .event-card h3 {
+      margin-top: 16px;
+      font-size: clamp(28px, 2.778vw, 40px);
+    }
+
+    .event-card p {
+      font-size: 13px;
+      line-height: 22px;
+    }
+  }
+</style>

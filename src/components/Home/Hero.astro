@@ -1,0 +1,202 @@
+
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+
+      <!-- Main Heading -->
+      <h1>
+        Lorem Ipsum<br />
+        Dolor Sit
+      </h1>
+
+      <!-- Caption -->
+      <p class="hero-caption">
+        Amet Elit
+      </p>
+
+      <!-- Features -->
+      <div class="hero-features">
+        <span>Lorem Ipsum</span>
+        <span>Dolor Sit</span>
+        <span>Amet Elit</span>
+      </div>
+
+      <!-- CTA -->
+      <a href="#" class="hero-button">
+        Book Now
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+  position: relative;
+  width: 100%;
+  height: 997px;
+  min-height: 997px;
+    display: flex;
+    align-items: flex-end;
+
+    padding: clamp(80px, 11.111vw, 160px) 0;
+
+    background-image:
+      linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.50) 0%,
+        rgba(0, 0, 0, 0.50) 100%
+      ),
+      url('/Home/Maryland-Home-Our-Menus.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .hero-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Main Heading */
+
+  .hero h1 {
+    margin: 0;
+
+    color: #fff;
+    font-family: 'Inlander', Georgia, serif;
+    font-size: clamp(56px, 7.778vw, 112px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -6px;
+    text-transform: capitalize;
+  }
+
+  /* Caption */
+
+  .hero-caption {
+    margin: 8px 0 20px;
+
+    color: #fff;
+    font-family: 'Beautifully Delicious Sans', sans-serif;
+    font-size: clamp(16px, 2.222vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  /* Features */
+
+  .hero-features {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .hero-features span {
+    color: #F2F2F2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 32px;
+    text-transform: uppercase;
+    padding: 0 16px;
+    border-right: 1px solid rgba(242, 242, 242, 0.6);
+  }
+
+  .hero-features span:first-child {
+    padding-left: 0;
+  }
+
+  .hero-features span:last-child {
+    border-right: none;
+  }
+
+  /* Button */
+
+  .hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    background: #FFE8C5;
+    color: #82321C;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.16px;
+    text-transform: uppercase;
+
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .hero-button:hover {
+    background: #f5d6a9;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 960px) {
+    .hero-features span {
+      font-size: 15px;
+    }
+
+    .hero h1 {
+      letter-spacing: -3px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      height: 845px;
+      min-height: 500px;
+      box-sizing: border-box;
+      padding: clamp(80px, 11.111vw, 160px) 0;
+    }
+
+    .hero-features {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-features span {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 18px 0 18px;
+      border-right: none;
+      border-bottom: 1px solid rgba(242, 242, 242, 0.6);
+    }
+
+    .hero-features span:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(56px, 7.778vw, 112px);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+
+    .hero-button{
+      width: 100%;
+    }
+
+
+  }
+</style>

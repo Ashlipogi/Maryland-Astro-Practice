@@ -1,0 +1,240 @@
+
+<section class="highlights">
+
+  <div class="highlights-images">
+    <a class="highlight-image">
+      <img
+        src="/Home/Maryland-Home-Our-Menus.jpg"
+        alt="Pizza and plated dishes"
+        loading="lazy"
+      />
+    </a>
+
+    <a class="highlight-image">
+      <img
+        src="/Home/Maryland-Home-Whats-On.jpg"
+        alt="Dining room with tables and screens"
+        loading="lazy"
+      />
+    </a>
+  </div>
+
+  <div class="highlights-container">
+
+    <article class="highlight-card">
+      <a class="highlight-image mobile-highlight-image">
+        <img
+          src="/Home/Maryland-Home-Our-Menus.jpg"
+          alt="Pizza and plated dishes"
+          loading="lazy"
+        />
+      </a>
+
+      <div class="highlight-content">
+        <h2>Lorem Ipsum</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vehicula eros at ligula semper, nec tincidunt diam vestibulum. Aenean bibendum felis nec sapien egestas, at posuere velit feugiat.
+        </p>
+
+        <a href="/menu" class="learn-more">
+          Learn More
+          <svg viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="highlight-card">
+      <a class="highlight-image mobile-highlight-image">
+        <img
+          src="/Home/Maryland-Home-Whats-On.jpg"
+          alt="Dining room with tables and screens"
+          loading="lazy"
+        />
+      </a>
+
+      <div class="highlight-content">
+        <h2>Dolor Sit</h2>
+        <p>
+          Donec sit amet velit interdum, mattis lectus vitae, tincidunt ligula. Nulla eget neque finibus, tempus erat et, viverra ipsum. Fusce venenatis libero sed nibh tempor.
+        </p>
+
+        <a href="/whats-on" class="learn-more">
+          Learn More
+          <svg viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<style>
+  .highlights {
+    width: 100%;
+    background: #F6F1EB;
+    padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
+  }
+
+  .highlights-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* Card */
+
+  .highlight-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* Image */
+/* Full-width images */
+.highlights-images {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.highlight-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65 / 1;
+  overflow: hidden;
+}
+
+.mobile-highlight-image {
+  display: none;
+}
+
+.highlight-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+
+
+  .highlight-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding:32px 0 0;
+  }
+
+  .highlight-content h2 {
+    margin: 0 0 8px;
+
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: clamp(42px, 4.167vw, 60px);
+    font-weight: 400;
+    line-height: 60px;
+    letter-spacing: -4px;
+    text-transform: capitalize;
+  }
+
+  .highlight-content p {
+    margin: 0 0 24px;
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+  /* Learn More */
+
+  .learn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #82321C;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.16px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition: gap 0.2s ease;
+  }
+
+  .learn-more:hover {
+    gap: 12px;
+  }
+
+  .learn-more svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 960px) {
+    .highlights {
+      padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
+    }
+
+    .highlights-container {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .highlights-images {
+      display: none;
+    }
+
+    .mobile-highlight-image {
+      display: block;
+      width: calc(100% + 48px);
+      margin-left: -24px;
+    }
+
+    .highlight-content h2 {
+      font-size: clamp(42px, 4.167vw, 60px);
+      line-height: 52px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .highlights-container {
+      width: calc(100% - 48px);
+    }
+
+    .mobile-highlight-image {
+      width: calc(100% + 40px);
+      margin-left: -20px;
+    }
+
+    .highlight-content h2 {
+      font-size: clamp(42px, 4.167vw, 60px);
+      line-height: 46px;
+    }
+
+    .highlight-content p {
+      font-size: 14px;
+      line-height: 26px;
+    }
+  }
+</style>

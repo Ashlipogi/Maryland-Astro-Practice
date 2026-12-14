@@ -1,0 +1,218 @@
+---
+const foodColumns = [
+  {
+    sections: [
+      {
+        title: 'Lorem Ipsum Dolor',
+        priceLabel: 'L / IP',
+        items: [
+          { name: 'Lorem Ipsum Dolor Sit', tags: ['L'], price: '00 / 00', note: 'Lorem ipsum dolor' },
+          { name: 'Nunc Vitae', tags: ['L'], price: '00 / 00', note: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem' },
+          { name: 'Sed Ut Perspiciatis', tags: ['I', 'IP'], price: '00 / 00', note: 'Duis aute irure' },
+          { name: 'Fusce Tempor Egestas', price: '00 / 00', note: 'Fusce volutpat ullamcorper ante' },
+          { name: 'Vestibulum Proin Lorem', price: '00 / 00', note: 'Proin vitae ipsum sed mauris luctus viverra' },
+          { name: 'Libero Nunc', tags: ['L', 'IP'], price: '00 / 00', note: 'Quisque vitae elit', detail: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent id ipsum luctus, fermentum augue sed, luctus dui.' },
+          { name: 'Viverra Eget Ornare', tags: ['I', 'IP'], price: '00 / 00', note: 'Duis eu eros et massa' },
+          { name: 'Donec Euismod', price: '00 / 00', note: 'Sed ut nisl commodo lorem' },
+        ],
+      },
+    ],
+  },
+  {
+    sections: [
+      {
+        title: 'Nunc Aliquam',
+        priceLabel: 'L / IP',
+        items: [
+          { name: 'Vivamus Vehicula Arcu Eget', tags: ['IP'], price: '00 / 00' },
+          { name: 'Sed Tincidunt Risus', tags: ['IP'], price: '00 / 00' },
+          { name: 'Et Magna Aliqua', tags: ['IP'], price: '00 / 00', note: 'Nulla facilisi' },
+        ],
+      },
+      {
+        title: 'Quisque Eleifend',
+        items: [
+          { name: 'Amet Elit', tags: ['L'], price: '00 / 00', note: 'Lorem ipsum dolor sit amet, consectetur elit' },
+          { name: 'Commodo', price: '00 / 00', note: 'Sed posuere, eros at lacinia blandit, ipsum lacus feugiat elit' },
+          { name: 'Luctus Sapien', price: '00 / 00', note: 'In sed quam ante. In vitae consectetur lectus' },
+          { name: 'Dolor Sit', tags: ['L'], price: '00 / 00', note: 'Cras condimentum velit tortor, id dictum arcu ultricies et. Ut ac commodo massa' },
+        ],
+      },
+    ],
+  },
+];
+
+const drinkColumns = [
+  [
+    {
+      title: 'Lorem Ipsum',
+      items: [
+        { name: 'Lorem Ipsum', note: 'Lorem ipsum dolor', sizes: ['S', 'L'] },
+        { name: 'Sed Blandit', note: 'Sed non ante', sizes: ['S', 'L'] },
+        { name: 'Dolor Sit Amet', note: 'Integer sed ligula', sizes: ['S', 'L'] },
+        { name: 'Aliquam Nunc', note: 'Aenean eget arcu', sizes: ['S', 'L'] },
+      ],
+    },
+    {
+      title: 'Dolor Sit',
+      items: [
+        { name: 'Nulla Tellus', note: 'Nunc mattis velit', sizes: ['S', 'M', 'L'] },
+        { name: 'Praesent Eget', note: 'Mollis non magna', sizes: ['S', 'M', 'L'] },
+        { name: 'Ornare Feugiat', note: 'Lorem ipsum dolor', sizes: ['S', 'M', 'L'] },
+        { name: 'Consectetur Elit', note: 'Sed non ante', sizes: ['S', 'M', 'L'] },
+        { name: 'Integer Vitae', note: 'Integer sed ligula', sizes: ['S', 'M', 'L'] },
+        { name: 'Mauris Amet', note: 'Aenean eget arcu', sizes: ['S', 'M', 'L'] },
+      ],
+    },
+  ],
+  [
+    {
+      title: 'Amet',
+      items: [
+        { name: 'Quisque Dolor', note: 'Nunc mattis velit', sizes: ['S', 'M', 'L'] },
+        { name: 'Egestas Arcu', note: 'Mollis non magna', sizes: ['S', 'M', 'L'] },
+        { name: 'Curabitur Erat', note: 'Lorem ipsum dolor', sizes: ['S', 'M', 'L'] },
+        { name: 'Porttitor Duis', note: 'Sed non ante', sizes: ['S', 'M', 'L'] },
+        { name: 'Amet Massa', note: 'Integer sed ligula', sizes: ['S', 'M', 'L'] },
+        { name: 'Donec Blandit', note: 'Aenean eget arcu', sizes: ['L'] },
+      ],
+    },
+    {
+      title: 'Magna Aliqua',
+      items: [
+        { name: 'Mollis Posuere', note: 'Nunc mattis velit', sizes: ['S', 'L'] },
+        { name: 'Fusce Aliquam', note: 'Mollis non magna', sizes: ['S', 'L'] },
+      ],
+    },
+  ],
+];
+
+const lunchItems = [
+  { name: 'Lorem Ipsum', tags: ['DI', '+0'], price: '00 / 00', note: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sed laoreet ex, vel ullamcorper sem. Nulla facilisi.' },
+  { name: 'Integer Vitae Ligula', tags: ['IP'], price: '00 / 00', note: 'Phasellus molestie volutpat quam vel tempor. Vivamus nec dui interdum, auctor enim ac.' },
+  { name: 'Vestibulum Sodales', tags: ['IP', 'L'], price: '00 / 00', note: 'Duis mollis lectus mauris, non aliquam lacus mollis eu. Sed elementum vel magna sit amet.' },
+  { name: 'Aliquam Erat', tags: ['DI', '+0'], price: '00 / 00', note: 'Integer cursus nunc sit amet risus interdum, eu congue justo mattis.' },
+  { name: 'Nulla Facilisi', price: '00 / 00', note: 'Curabitur faucibus porta ligula, eget pretium erat ultrices sit amet. Fusce id orci.' },
+];
+
+const tabs = [
+  { id: 'foods', label: 'Foods', icon: 'food' },
+  { id: 'drinks', label: 'Drinks', icon: 'drink' },
+  { id: 'lunch-specials', label: 'Lunch Specials', icon: 'special' },
+];
+---
+
+<section class="menus" data-menu aria-label="Sample menus">
+  <div class="menus-container">
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      {tabs.map((tab, index) => (
+        <button
+          class:list={["menu-tab", { active: index === 0 }]}
+          id={`tab-${tab.id}`}
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${tab.id}`}
+          tabindex={index === 0 ? '0' : '-1'}
+          data-menu-tab={tab.id}
+        >
+          <span class="tab-icon" aria-hidden="true">
+            {tab.icon === 'drink' ? (
+              <svg viewBox="0 0 24 24"><path d="M5 3h14l-6 8v7h4v2H7v-2h4v-7L5 3Z" /><path d="M8 7h8" /></svg>
+            ) : tab.icon === 'special' ? (
+              <svg viewBox="0 0 24 24"><path d="M12 3c4.5 0 8 3.4 8 8s-3.5 10-8 10-8-5.5-8-10 3.5-8 8-8Z" /><path d="M7 12c2-2 4-2 6 0s4 2 6 0M8 15c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8" /><path d="M3 12h18v2a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-2Z" /><path d="M7 8c1 .7 1 1.4 0 2M12 6c1 .7 1 1.4 0 2M17 8c1 .7 1 1.4 0 2" /></svg>
+            )}
+          </span>
+          <span>{tab.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="menu-panels">
+      <div class="menu-panel" id="panel-foods" role="tabpanel" aria-labelledby="tab-foods" data-menu-panel="foods">
+        <div class="food-columns">
+          {foodColumns.map((column) => (
+            <div class="food-column">
+              {column.sections.map((section) => (
+                <section class="menu-section">
+                  <header class="section-heading">
+                    <h2>{section.title}</h2>
+                    {section.priceLabel && <span>{section.priceLabel}</span>}
+                  </header>
+                  <div class="menu-items">
+                    {section.items.map((item) => (
+                      <article class="menu-item">
+                        <div class="item-heading">
+                          <h3>
+                            {item.name}
+                            {item.tags?.map((tag) => <span class="tag"> {tag}</span>)}
+                          </h3>
+                          <strong>{item.price}</strong>
+                        </div>
+                        {item.note && <p>{item.note}</p>}
+                        {'detail' in item && item.detail && <small>{item.detail}</small>}
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-drinks" role="tabpanel" aria-labelledby="tab-drinks" data-menu-panel="drinks" hidden>
+        <div class="drink-columns">
+          {drinkColumns.map((column) => (
+            <div class="drink-column">
+              {column.map((section) => (
+                <section class="drink-section">
+                  <header class="section-heading"><h2>{section.title}</h2></header>
+                  <div class="drink-list">
+                    {section.items.map((item) => (
+                      <article class="drink-item">
+                        <div class="drink-heading">
+                          <h3>{item.name}</h3>
+                          <small>{item.note}</small>
+                        </div>
+                        <div class="drink-prices">
+                          {item.sizes.map((size) => (
+                            <span><span class="drink-size">{size}</span><strong>00 / 00</strong></span>
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-lunch-specials" role="tabpanel" aria-labelledby="tab-lunch-specials" data-menu-panel="lunch-specials" hidden>
+        <div class="lunch-list">
+          {lunchItems.map((item) => (
+            <article class="menu-item">
+              <div class="item-heading">
+                <h3>
+                  {item.name}
+                  {item.tags?.map((tag) => <span class="tag"> {tag}</span>)}
+                </h3>
+                <strong>{item.price}</strong>
+              </div>
+              <p>{item.note}</p>
+            </article>
+          ))}
+        </div>
+        <p class="allergen-note">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec imperdiet enim ac lectus rhoncus, sed commodo mauris feugiat. Mauris sagittis mattis est. Aenean dignissim leo sed risus sagittis malesuada.</p>
+        <p class="holiday-note">* Lorem ipsum dolor sit amet</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
