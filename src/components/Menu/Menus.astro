@@ -216,3 +216,405 @@ const tabs = [
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
+    const tabs = Array.from(menu.querySelectorAll<HTMLButtonElement>('[data-menu-tab]'));
+    const panels = Array.from(menu.querySelectorAll<HTMLElement>('[data-menu-panel]'));
+
+    function selectTab(tab: HTMLButtonElement) {
+      const selectedId = tab.dataset.menuTab;
+
+      tabs.forEach((item) => {
+        const isSelected = item === tab;
+        item.classList.toggle('active', isSelected);
+        item.setAttribute('aria-selected', String(isSelected));
+        item.tabIndex = isSelected ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.menuPanel !== selectedId;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+        selectTab(nextTab);
+        nextTab.focus();
+      });
+    });
+
+    function selectTabFromHash() {
+      const matchingTab = tabs.find((tab) => `#${tab.id}` === window.location.hash);
+      if (matchingTab) selectTab(matchingTab);
+    }
+
+    window.addEventListener('hashchange', selectTabFromHash);
+    selectTabFromHash();
+  });
+</script>
+
+<style>
+  .menus {
+    width: 100%;
+    padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
+    background: #F6F1EB;
+  }
+
+  .menus-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .menu-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .menu-tab {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font: 500 16px/20px 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .menu-tab + .menu-tab {
+    border-left: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .menu-tab:hover,
+  .menu-tab.active {
+    background: #E2CEC4;
+  }
+
+  .menu-tab:focus-visible {
+    outline: 2px solid #82321C;
+    outline-offset: 2px;
+  }
+
+  .tab-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+    background: #8B351D;
+    color: #F6F1EB;
+  }
+
+  .tab-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .menu-panels {
+    padding-top: 48px;
+  }
+
+  .menu-panel[hidden] {
+    display: none;
+  }
+
+  .food-columns,
+  .drink-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .food-column,
+  .drink-column {
+    min-width: 0;
+  }
+
+  .menu-section + .menu-section,
+  .drink-section + .drink-section {
+    margin-top: 36px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding-bottom: 32px;
+    border-bottom: 1.5px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: #00323D;
+    font-family: 'Inlander', Georgia, serif;
+    font-size: clamp(28px, 2.778vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .section-heading > span {
+    flex-shrink: 0;
+    color: #4D4D4D;
+    font: 600 20px 'Poppins', sans-serif;
+  }
+
+  .menu-item {
+    padding: 32px 0 32px;
+    border-bottom: 1.5px solid rgba(0, 0, 0, 0.2);
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .item-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .item-heading h3,
+  .item-heading strong {
+    margin: 0;
+    color: #4D4D4D;
+    font: 600 clamp(16px, 1.389vw, 20px)/1.6 'Poppins', sans-serif;
+  }
+
+  .item-heading h3 {
+    min-width: 0;
+  }
+
+  .item-heading strong {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .tag {
+    color: #C99F8F;
+    font-weight: 600;
+  }
+
+  .menu-item p {
+    margin: 8px 0 0;
+    color: #4D4D4D;
+    font: 400 16px 'Poppins', sans-serif;
+  }
+
+  .menu-item small {
+    display: block;
+    margin-top: 8px;
+    color: #4D4D4D;
+    font: 400 10px/16px 'Poppins', sans-serif;
+  }
+
+  .drink-item {
+    padding: 32px 0 32px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .drink-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .drink-heading h3 {
+    margin: 0;
+    color: #4D4D4D;
+    font: 500 clamp(16px, 1.389vw, 20px)/1.5 'Poppins', sans-serif;
+  }
+
+  .drink-heading small {
+    color: #777;
+    font: 400 14px 'Poppins', sans-serif;
+    text-align: right;
+  }
+
+  .drink-prices {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    font: 600 18px 'Poppins', sans-serif;
+  }
+
+  .drink-prices > span {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .drink-prices > span + span {
+    padding-left: 10px;
+    margin-left: 10px;
+    border-left: 1px solid rgba(0, 0, 0, 0.15);
+  }
+
+  .drink-prices strong {
+    font-weight: 500;
+  }
+
+  .drink-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #4D4D4D;
+  }
+
+  .lunch-list {
+    width: 100%;
+  }
+
+  .lunch-list .menu-item {
+    padding: 32px 0 32px;
+  }
+
+  .allergen-note {
+    max-width: 600px;
+    margin: 24px 0 0;
+    color: #666;
+    font: 400 12px/16px 'Poppins', sans-serif;
+  }
+
+  .holiday-note {
+    margin: 26px 0 0;
+    color: #C99F8F;
+    font: 500 16px 'Poppins', sans-serif;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 960px) {
+    .menus {
+      padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
+    }
+
+    .food-columns,
+    .drink-columns {
+      gap: 28px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 2.778vw, 40px);
+    }
+
+    .drink-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drink-heading small {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .menus {
+      padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
+    }
+
+    .menus-container {
+      width: calc(100% - 48px);
+    }
+
+    .menu-tabs {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding-bottom: 12px;
+    }
+
+    .menu-tab {
+      min-height: 46px;
+      justify-content: flex-start;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .menu-tab + .menu-tab {
+      border-left: 0;
+    }
+
+    .tab-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .tab-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .menu-panels {
+      padding-top: 26px;
+    }
+
+    .food-columns,
+    .drink-columns {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .menu-section + .menu-section,
+    .drink-section + .drink-section {
+      margin-top: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 2.778vw, 40px);
+    }
+
+    .item-heading {
+      gap: 10px;
+    }
+
+    .item-heading h3,
+    .item-heading strong {
+      font-size: clamp(16px, 1.389vw, 20px);
+      line-height: 1.6;
+    }
+
+    .menu-item p {
+      font-size: 12px;
+      line-height: 19px;
+    }
+
+    .drink-heading {
+      align-items: baseline;
+      flex-direction: row;
+    }
+
+    .drink-heading small {
+      text-align: right;
+    }
+
+    .drink-prices {
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+  }
+</style>
